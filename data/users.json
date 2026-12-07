@@ -1,0 +1,57 @@
+{
+  "users": {
+    "demo@cadence.ai": {
+      "name": "Alex Rivera",
+      "email": "demo@cadence.ai",
+      "username": "demo",
+      "salt": "9f4608fb4e1a7c923a4ce0bcf9e58fbf",
+      "password_hash": "2928e0ccedf9e0f449d23b8d59403a3c6aa21f918368deb36ae34abc041848a5",
+      "role": "Backend Engineer",
+      "exp": "Mid-level (3-5 yrs)",
+      "skills": "Python, FastAPI, PostgreSQL, Docker, Kubernetes, IBM Cloud, REST & gRPC",
+      "created_at": "2026-12-04 16:40 UTC",
+      "sessions": [
+        {
+          "timestamp": "2026-12-07 10:55 UTC",
+          "mode": "Live Interview",
+          "role": "Product Manager",
+          "score": 6.3,
+          "summary": "Developing (6.3/10)"
+        },
+        {
+          "timestamp": "2026-12-07 10:49 UTC",
+          "mode": "Prep Plan",
+          "role": "Machine Learning Engineer",
+          "score": 8.2,
+          "summary": "Strong Baseline (8.2/10)"
+        },
+        {
+          "timestamp": "2026-12-04 17:59 UTC",
+          "mode": "Prep Plan",
+          "role": "Backend Engineer",
+          "score": 7.8,
+          "summary": "Interview Track (7.8/10)"
+        },
+        {
+          "timestamp": "2026-12-04 16:40 UTC",
+          "mode": "Prep Plan",
+          "role": "Backend Engineer",
+          "score": 7.8,
+          "summary": "Interview Track (7.8/10)"
+        }
+      ]
+    },
+    "rohan@cadence.ai": {
+      "name": "Rohan",
+      "email": "rohan@cadence.ai",
+      "username": "rohan",
+      "salt": "6db8c914d3c949aaeac998781210e1fd",
+      "password_hash": "ff760246a65ad53d2c3da283d9326657041d2aaf35b2d8d73c5612a7ca279106",
+      "role": "Software Engineer",
+      "exp": "Mid-level (3-5 yrs)",
+      "skills": "Python, Java, C++, JavaScript, TypeScript, SQL, React, Node.js, AWS, Docker, System Design, DSA",
+      "created_at": "2026-12-04 16:40 UTC",
+      "sessions": []
+    }
+  }
+}

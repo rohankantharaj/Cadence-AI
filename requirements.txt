@@ -1,0 +1,7 @@
+streamlit>=1.50.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+fpdf2>=2.7.9
+edge-tts>=6.1.0
+gTTS>=2.5.1
+SpeechRecognition>=3.10.0

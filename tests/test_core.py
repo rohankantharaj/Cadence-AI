@@ -709,6 +709,9 @@ class TestStreamlitScreenFlows(unittest.TestCase):
         self.assertTrue(loaded.endswith("\n</style>"))
         self.assertEqual(loaded, CARBON_CSS)
         self.assertIn("--ibm-blue: #0F62FE;", loaded)
+        self.assertIn("stAlertContentSuccess", loaded)
+        self.assertIn('[data-baseweb="base-input"]', loaded)
+        self.assertIn('[data-baseweb="select"] > div', loaded)
 
     @patch("src.orchestrate_client.call_agent")
     @patch("src.voice.synthesize_speech", return_value=None)

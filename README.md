@@ -49,54 +49,63 @@
 
 <table>
   <tr>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://www.ibm.com/granite">
-        <img src="assests/ibm%20granite-transparent.png" alt="IBM Granite" height="48" />
+        <img src="assests/ibm%20granite-transparent.png" alt="IBM Granite" height="46" />
       </a>
       <br />
       <strong>IBM Granite</strong>
       <br />
       <sub>Foundation AI Agent</sub>
     </td>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://www.ibm.com/products/watsonx-orchestrate">
-        <img src="assests/watsonxorchestratre-justlogo-no-wordings-transparent.png" alt="IBM watsonx Orchestrate" height="48" />
+        <img src="assests/watsonxorchestratre-justlogo-no-wordings-transparent.png" alt="IBM watsonx Orchestrate" height="46" />
       </a>
       <br />
       <strong>watsonx Orchestrate</strong>
       <br />
       <sub>Agent Orchestration</sub>
     </td>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://cloud.ibm.com/">
-        <img src="assests/IBM_Cloud_logo.png" alt="IBM Cloud" height="48" />
+        <img src="assests/IBM_Cloud_logo.png" alt="IBM Cloud" height="46" />
       </a>
       <br />
       <strong>IBM Cloud IAM</strong>
       <br />
       <sub>Auth & Inference API</sub>
     </td>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
+      <a href="https://www.ibm.com/">
+        <img src="assests/ibmbob.png" alt="IBM Bob" height="46" />
+      </a>
+      <br />
+      <strong>IBM Bob</strong>
+      <br />
+      <sub>AI Software Engineering</sub>
+    </td>
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://www.python.org/">
-        <img src="assests/python-logotransparent.png" alt="Python" height="48" />
+        <img src="assests/python-logotransparent.png" alt="Python" height="46" />
       </a>
       <br />
       <strong>Python 3.10+</strong>
       <br />
       <sub>Core Backend & Voice</sub>
     </td>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://streamlit.io/">
-        <img src="assests/streamlit-logo-light-transparent.png" alt="Streamlit" height="42" />
+        <img src="assests/streamlit-logo-light-transparent.png" alt="Streamlit" height="40" />
       </a>
       <br />
       <strong>Streamlit 1.35+</strong>
       <br />
       <sub>Multi-Screen App & v2</sub>
     </td>
-    <td align="center" width="16.6%" valign="middle">
+    <td align="center" width="14.2%" valign="middle">
       <a href="https://carbondesignsystem.com/">
-        <img src="assests/csslogotransparent.png" alt="CSS3 & IBM Carbon Design System" height="48" />
+        <img src="assests/csslogotransparent.png" alt="CSS3 & IBM Carbon Design System" height="46" />
       </a>
       <br />
       <strong>CSS3 / Carbon</strong>
@@ -271,6 +280,7 @@ Cadence-AI/
 │   ├── ibm granite-transparent.png
 │   ├── watsonxorchestratre-justlogo-no-wordings-transparent.png
 │   ├── IBM_Cloud_logo.png
+│   ├── ibmbob.png
 │   ├── python-logotransparent.png
 │   ├── streamlit-logo-light-transparent.png
 │   └── csslogotransparent.png
@@ -311,5 +321,5 @@ python -m unittest discover -s tests -v
 <div align="center">
   <img src="assests/IBM-transparent.png" alt="IBM" height="28" />
   <br />
-  <sub><strong>Cadence AI</strong> • Live at <a href="https://cadence-ai.streamlit.app/">cadence-ai.streamlit.app</a> • Built with IBM Granite, IBM watsonx Orchestrate, Python & Streamlit</sub>
+  <sub><strong>Cadence AI</strong> • Live at <a href="https://cadence-ai.streamlit.app/">cadence-ai.streamlit.app</a> • Built with IBM Granite, IBM watsonx Orchestrate, IBM Bob, Python & Streamlit</sub>
 </div>

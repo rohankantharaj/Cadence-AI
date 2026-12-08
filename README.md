@@ -130,7 +130,18 @@
 
 <br />
 
-### 2. Personalised Preparation Plan & Readiness Scorecard
+### 2. Live Mock Interview & Client-Side Gaze / Tab Proctoring
+<p align="center">
+  <a href="https://cadence-ai.streamlit.app/">
+    <img src="assests/gazealert-and-tabswitchingalert.gif" alt="Cadence AI Live Mock Interview with Gaze Alerts and Tab Switching Proctoring" width="100%" />
+  </a>
+  <br />
+  <sub>Spoken AI interviewer prompts, 3-way answer input, real-time MediaPipe FaceMesh gaze alerts, and fullscreen tab-focus monitoring.</sub>
+</p>
+
+<br />
+
+### 3. Personalised Preparation Plan & Readiness Scorecard
 <p align="center">
   <a href="https://cadence-ai.streamlit.app/">
     <img src="assests/output.gif" alt="Cadence AI Readiness Scorecard and Preparation Plan" width="100%" />
@@ -166,7 +177,7 @@
     <td width="50%" valign="top">
       <h3>📊 Scorecards & Proctoring</h3>
       <ul>
-        <li><strong>Client-Side Gaze Tracking:</strong> Real-time attention monitoring via MediaPipe FaceMesh inside <code>st.components.v2</code>.</li>
+        <li><strong>Client-Side Gaze & Tab Proctoring:</strong> Real-time eye-contact monitoring via MediaPipe FaceMesh inside <code>st.components.v2</code> alongside fullscreen tab-focus warnings.</li>
         <li><strong>Dual-Format Export:</strong> Download Carbon-styled evaluation reports with KPI summaries, proctoring logs, and full Q&A transcripts in <strong>PDF & Markdown (<code>.md</code>)</strong>.</li>
       </ul>
     </td>
@@ -276,6 +287,7 @@ Cadence-AI/
 ├── assests/                                                # Brand logos & animated UI walkthroughs
 │   ├── CadenceAIlogo.jpg
 │   ├── homepage.gif
+│   ├── gazealert-and-tabswitchingalert.gif
 │   ├── output.gif
 │   ├── ibm granite-transparent.png
 │   ├── watsonxorchestratre-justlogo-no-wordings-transparent.png

@@ -1,33 +1,75 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0f62fe&height=180&section=header&text=Interview%20Trainer%20Agent&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=AI-Powered%20Mock%20Interviews%20%26%20Prep%20Roadmaps%20on%20IBM%20watsonx%20Orchestrate&descAlignY=58&descSize=16" width="100%" />
+<br />
+
+<a href="https://cadence-ai.streamlit.app/">
+  <img src="assests/CadenceAIlogo.jpg" alt="Cadence AI Logo" width="380" />
+</a>
+
+<h3>Autonomous Interview Intelligence & Coaching on IBM watsonx Orchestrate</h3>
 
 <p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-0f62fe?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
-  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
-  <a href="https://www.ibm.com/products/watsonx-orchestrate"><img src="https://img.shields.io/badge/IBM-watsonx%20Orchestrate-161616?style=for-the-badge&logo=ibm&logoColor=white" alt="IBM watsonx Orchestrate" /></a>
-  <a href="https://carbondesignsystem.com/"><img src="https://img.shields.io/badge/UI-IBM%20Carbon%20Design-24a148?style=for-the-badge" alt="IBM Carbon Design System" /></a>
+  <a href="https://cadence-ai.streamlit.app/">
+    <img src="https://img.shields.io/badge/🚀_Launch_Live_App-cadence--ai.streamlit.app-0f62fe?style=for-the-badge&logo=streamlit&logoColor=white" alt="Launch Cadence AI Live App" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-0f62fe?style=flat-square&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
+  <a href="https://www.ibm.com/products/watsonx-orchestrate"><img src="https://img.shields.io/badge/IBM-watsonx%20Orchestrate-161616?style=flat-square&logo=ibm&logoColor=white" alt="IBM watsonx Orchestrate" /></a>
+  <a href="https://carbondesignsystem.com/"><img src="https://img.shields.io/badge/UI-IBM%20Carbon%20Design-24a148?style=flat-square" alt="IBM Carbon Design System" /></a>
 </p>
 
 <p align="center">
   <strong>Practice smarter, speak confidently, and track your readiness.</strong><br />
-  An enterprise-styled AI interview coach featuring real-time voice dictation, client-side gaze proctoring, multilingual accessibility, and dual-format evaluation scorecards.
+  Generate role-calibrated study roadmaps, rehearse with real-time neural voice and local webcam presentation coaching, and export executive PDF scorecards styled after the <strong>IBM Carbon Design System</strong>.
 </p>
 
 <p align="center">
+  <a href="https://cadence-ai.streamlit.app/"><strong>Try Live Demo</strong></a> •
+  <a href="#-product-showcase">Product Showcase</a> •
   <a href="#-key-features">Features</a> •
   <a href="#-system-architecture">Architecture</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-project-structure">Project Structure</a> •
-  <a href="#-testing">Testing</a>
+  <a href="#-quick-start">Run Locally</a> •
+  <a href="#-project-structure">Project Structure</a>
 </p>
 
 </div>
 
 ---
 
-> [!TIP]
-> **Privacy-First Proctoring:** Optional webcam gaze monitoring runs client-side in browser memory using MediaPipe FaceMesh—video frames remain local to your browser.
+> [!IMPORTANT]
+> **Experience Cadence AI Live — No Setup Required:** Launch the interactive web app directly at **[cadence-ai.streamlit.app](https://cadence-ai.streamlit.app/)** to test 1-click sample personas, generate 14-day prep roadmaps, and run mock interviews right in your browser.
+
+---
+
+## 📸 Product Showcase
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://cadence-ai.streamlit.app/">
+        <img src="assests/CadenceHomepage.jpg" alt="Cadence AI Telemetry & Hero Dashboard" width="100%" />
+      </a>
+      <br />
+      <strong>Autonomous Interview Intelligence Dashboard</strong>
+      <br />
+      <sub>Live watsonx Orchestrate status, sample telemetry scorecard, and core engine modules.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://cadence-ai.streamlit.app/">
+        <img src="assests/homepage.jpg" alt="Cadence AI Training Studio Mode Selector" width="100%" />
+      </a>
+      <br />
+      <strong>Dual-Mode Training Studio</strong>
+      <br />
+      <sub>Switch seamlessly between guided <em>Prep Plan</em> roadmaps and proctored <em>Live Mock Interviews</em>.</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## ✨ Key Features
 
@@ -68,6 +110,9 @@
   </tr>
 </table>
 
+> [!TIP]
+> **Privacy-First Edge Proctoring:** Optional webcam gaze and posture monitoring runs client-side in browser memory using MediaPipe FaceMesh—video frames remain local to your browser.
+
 ---
 
 ## 🏗️ System Architecture
@@ -104,12 +149,12 @@ flowchart TD
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Run Locally)
 
 ### 1. Clone & Set Up Virtual Environment
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/interview-trainer-agent.git
+git clone [https://github.com/rohan-kantharaj/interview-trainer-agent.git](https://github.com/rohan-kantharaj/interview-trainer-agent.git)
 cd interview-trainer-agent
 
 python -m venv .venv
@@ -161,6 +206,10 @@ Navigate to `http://localhost:8501` in your browser.
 
 ```text
 interview-trainer-agent/
+├── assests/                   # Brand logo & UI screenshots
+│   ├── CadenceAIlogo.jpg
+│   ├── CadenceHomepage.jpg
+│   └── homepage.jpg
 ├── app.py                     # Streamlit entry point & multi-screen router
 ├── src/
 │   ├── config.py              # Environment / st.secrets loader, presets & constants
@@ -195,5 +244,5 @@ python -m unittest discover -s tests -v
 ---
 
 <div align="center">
-  <sub>Built using Python, Streamlit, and IBM watsonx Orchestrate • Styled with IBM Carbon Design System</sub>
+  <sub><strong>Cadence AI</strong> • Live at <a href="https://cadence-ai.streamlit.app/">cadence-ai.streamlit.app</a> • Built with Python, Streamlit, and IBM watsonx Orchestrate</sub>
 </div>

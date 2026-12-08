@@ -15,13 +15,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-0f62fe?style=flat-square&logo=python&logoColor=white" alt="Python" /></a>
-  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
-  <a href="https://www.ibm.com/products/watsonx-orchestrate"><img src="https://img.shields.io/badge/IBM-watsonx%20Orchestrate-161616?style=flat-square&logo=ibm&logoColor=white" alt="IBM watsonx Orchestrate" /></a>
-  <a href="https://carbondesignsystem.com/"><img src="https://img.shields.io/badge/UI-IBM%20Carbon%20Design-24a148?style=flat-square" alt="IBM Carbon Design System" /></a>
-</p>
-
-<p align="center">
   <strong>Practice smarter, speak confidently, and track your readiness.</strong><br />
   Generate role-calibrated study roadmaps, rehearse with real-time neural voice and local webcam presentation coaching, and export executive PDF scorecards styled after the <strong>IBM Carbon Design System</strong>.
 </p>
@@ -29,10 +22,10 @@
 <p align="center">
   <a href="https://cadence-ai.streamlit.app/"><strong>Try Live Demo</strong></a> •
   <a href="#-product-showcase">Product Showcase</a> •
+  <a href="#-tech-stack">Tech Stack</a> •
   <a href="#-key-features">Features</a> •
   <a href="#-system-architecture">Architecture</a> •
-  <a href="#-quick-start-run-locally">Run Locally</a> •
-  <a href="#-project-structure">Project Structure</a>
+  <a href="#-quick-start-run-locally">Run Locally</a>
 </p>
 
 </div>
@@ -65,6 +58,60 @@
   <br />
   <sub>Role-calibrated multi-axis readiness breakdown, 14-day study plan, and instant <strong>PDF / Markdown (<code>.md</code>)</strong> report export.</sub>
 </p>
+
+---
+
+## 🛠️ Tech Stack
+
+<table>
+  <tr>
+    <td align="center" width="20%" valign="middle">
+      <a href="https://www.python.org/">
+        <img src="assests/python-logotransparent.png" alt="Python" height="48" />
+      </a>
+      <br />
+      <strong>Python 3.10+</strong>
+      <br />
+      <sub>Core Backend & Voice</sub>
+    </td>
+    <td align="center" width="20%" valign="middle">
+      <a href="https://streamlit.io/">
+        <img src="assests/streamlit-logo-light-transparent.png" alt="Streamlit" height="42" />
+      </a>
+      <br />
+      <strong>Streamlit 1.35+</strong>
+      <br />
+      <sub>Multi-Screen App & v2 Components</sub>
+    </td>
+    <td align="center" width="20%" valign="middle">
+      <a href="https://www.ibm.com/products/watsonx-orchestrate">
+        <img src="assests/watsonxorchestratre-justlogo-no-wordings-transparent.png" alt="IBM watsonx Orchestrate" height="48" />
+      </a>
+      <br />
+      <strong>watsonx Orchestrate</strong>
+      <br />
+      <sub>Autonomous Agent Engine</sub>
+    </td>
+    <td align="center" width="20%" valign="middle">
+      <a href="https://cloud.ibm.com/">
+        <img src="assests/IBM_Cloud_logo.png" alt="IBM Cloud" height="48" />
+      </a>
+      <br />
+      <strong>IBM Cloud IAM</strong>
+      <br />
+      <sub>Token Auth & Inference</sub>
+    </td>
+    <td align="center" width="20%" valign="middle">
+      <a href="https://carbondesignsystem.com/">
+        <img src="assests/csslogotransparent.png" alt="CSS3 & IBM Carbon Design System" height="48" />
+      </a>
+      <br />
+      <strong>CSS3 / IBM Carbon</strong>
+      <br />
+      <sub>Custom Tokens, Dark & RTL UI</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -200,26 +247,31 @@ Navigate to `http://localhost:8501` in your browser.
 
 ```text
 Cadence-AI/
-├── assests/                                # Brand logo & animated UI walkthroughs
+├── assests/                                                # Brand logos & animated UI walkthroughs
 │   ├── CadenceAIlogo.jpg
 │   ├── homepage.gif
-│   └── output.gif
+│   ├── output.gif
+│   ├── python-logotransparent.png
+│   ├── streamlit-logo-light-transparent.png
+│   ├── watsonxorchestratre-justlogo-no-wordings-transparent.png
+│   ├── IBM_Cloud_logo.png
+│   └── csslogotransparent.png
 ├── src/
-│   ├── config.py                           # Environment / st.secrets loader, presets & constants
-│   ├── orchestrate_client.py               # IBM Cloud IAM token cache & watsonx Orchestrate API
-│   ├── i18n.py                             # 10-language UI dictionary & RTL metadata
-│   ├── voice.py                            # Markdown-safe gTTS & SpeechRecognition STT
-│   ├── pdf_report.py                       # Carbon-styled PDF & Markdown report generator
-│   ├── ui_styles.py                        # IBM Carbon Design System CSS tokens
-│   └── components.py                       # Bidirectional st.components.v2 browser widgets
+│   ├── config.py                                           # Environment / st.secrets loader, presets & constants
+│   ├── orchestrate_client.py                               # IBM Cloud IAM token cache & watsonx Orchestrate API
+│   ├── i18n.py                                             # 10-language UI dictionary & RTL metadata
+│   ├── voice.py                                            # Markdown-safe gTTS & SpeechRecognition STT
+│   ├── pdf_report.py                                       # Carbon-styled PDF & Markdown report generator
+│   ├── ui_styles.py                                        # IBM Carbon Design System CSS tokens
+│   └── components.py                                       # Bidirectional st.components.v2 browser widgets
 ├── tests/
-│   └── test_core.py                        # Unit test suite
-├── .streamlit/config.toml                  # Streamlit server & Carbon theme config
-├── app.py                                  # Streamlit entry point & multi-screen router
-├── style.css                               # Global stylesheet overrides
-├── AGENTS.md                               # IBM Bob project instructions
-├── CadenceAI_Problem_Statement.pdf         # Project problem statement & specification
-├── LICENSE                                 # Apache-2.0 License
+│   └── test_core.py                                        # Unit test suite
+├── .streamlit/config.toml                                  # Streamlit server & Carbon theme config
+├── app.py                                                  # Streamlit entry point & multi-screen router
+├── style.css                                               # Global stylesheet overrides
+├── AGENTS.md                                               # IBM Bob project instructions
+├── CadenceAI_Problem_Statement.pdf                         # Project problem statement & specification
+├── LICENSE                                                 # Apache-2.0 License
 ├── requirements.txt
 └── README.md
 ```
@@ -239,5 +291,7 @@ python -m unittest discover -s tests -v
 ---
 
 <div align="center">
+  <img src="assests/IBM-transparent.png" alt="IBM" height="28" />
+  <br />
   <sub><strong>Cadence AI</strong> • Live at <a href="https://cadence-ai.streamlit.app/">cadence-ai.streamlit.app</a> • Built with Python, Streamlit, and IBM watsonx Orchestrate</sub>
 </div>

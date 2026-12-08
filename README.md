@@ -46,28 +46,25 @@
 
 ## 📸 Product Showcase
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://cadence-ai.streamlit.app/">
-        <img src="assests/CadenceHomepage.jpg" alt="Cadence AI Telemetry & Hero Dashboard" width="100%" />
-      </a>
-      <br />
-      <strong>Autonomous Interview Intelligence Dashboard</strong>
-      <br />
-      <sub>Live watsonx Orchestrate status, sample telemetry scorecard, and core engine modules.</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://cadence-ai.streamlit.app/">
-        <img src="assests/homepage.gif" alt="Cadence AI Interactive Training Studio" width="100%" />
-      </a>
-      <br />
-      <strong>Interactive Dual-Mode Training Studio</strong>
-      <br />
-      <sub>Animated preview of guided <em>Prep Plan</em> roadmaps and proctored <em>Live Mock Interviews</em>.</sub>
-    </td>
-  </tr>
-</table>
+### 1. Autonomous Interview Intelligence & Training Studio
+<p align="center">
+  <a href="https://cadence-ai.streamlit.app/">
+    <img src="assests/homepage.gif" alt="Cadence AI Homepage and Training Studio" width="100%" />
+  </a>
+  <br />
+  <sub>Live watsonx Orchestrate status, telemetry dashboard, and dual-mode Training Studio (<em>Prep Plan</em> & <em>Live Mock Interview</em>).</sub>
+</p>
+
+<br />
+
+### 2. Personalised Preparation Plan & Readiness Scorecard
+<p align="center">
+  <a href="https://cadence-ai.streamlit.app/">
+    <img src="assests/output.gif" alt="Cadence AI Readiness Scorecard and Preparation Plan" width="100%" />
+  </a>
+  <br />
+  <sub>Role-calibrated multi-axis readiness breakdown, 14-day study plan, and instant <strong>PDF / Markdown (<code>.md</code>)</strong> report export.</sub>
+</p>
 
 ---
 
@@ -203,10 +200,10 @@ Navigate to `http://localhost:8501` in your browser.
 
 ```text
 Cadence-AI/
-├── assests/                                # Brand logo, screenshots & animated preview
+├── assests/                                # Brand logo & animated UI walkthroughs
 │   ├── CadenceAIlogo.jpg
-│   ├── CadenceHomepage.jpg
-│   └── homepage.gif
+│   ├── homepage.gif
+│   └── output.gif
 ├── src/
 │   ├── config.py                           # Environment / st.secrets loader, presets & constants
 │   ├── orchestrate_client.py               # IBM Cloud IAM token cache & watsonx Orchestrate API

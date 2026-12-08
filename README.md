@@ -31,7 +31,7 @@
   <a href="#-product-showcase">Product Showcase</a> •
   <a href="#-key-features">Features</a> •
   <a href="#-system-architecture">Architecture</a> •
-  <a href="#-quick-start">Run Locally</a> •
+  <a href="#-quick-start-run-locally">Run Locally</a> •
   <a href="#-project-structure">Project Structure</a>
 </p>
 
@@ -59,12 +59,12 @@
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://cadence-ai.streamlit.app/">
-        <img src="assests/homepage.jpg" alt="Cadence AI Training Studio Mode Selector" width="100%" />
+        <img src="assests/homepage.gif" alt="Cadence AI Interactive Training Studio" width="100%" />
       </a>
       <br />
-      <strong>Dual-Mode Training Studio</strong>
+      <strong>Interactive Dual-Mode Training Studio</strong>
       <br />
-      <sub>Switch seamlessly between guided <em>Prep Plan</em> roadmaps and proctored <em>Live Mock Interviews</em>.</sub>
+      <sub>Animated preview of guided <em>Prep Plan</em> roadmaps and proctored <em>Live Mock Interviews</em>.</sub>
     </td>
   </tr>
 </table>
@@ -118,33 +118,34 @@
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart TD
-    subgraph Browser["🌐 Client Browser (Streamlit + IBM Carbon UI)"]
-        UI["Multi-Screen Router<br/>(Home · Setup · Camera Gate · Live Interview · Prep · Report)"]
-        COMP["Bidirectional st.components.v2<br/>(Web Speech STT · MediaPipe FaceMesh · DOM A11y)"]
+flowchart LR
+    subgraph Browser["🌐 Client Browser (Streamlit + Carbon UI)"]
+        UI["Multi-Screen Router<br/>Home · Setup · Camera Gate · Live · Prep · Report"]
+        COMP["Bidirectional st.components.v2<br/>Web Speech STT · MediaPipe FaceMesh · DOM A11y"]
         UI <--> COMP
     end
 
     subgraph Backend["⚙️ Python Application Layer"]
-        CLIENT["src/orchestrate_client.py<br/>(Cached IAM Token + Auto-Refresh 401 Retry)"]
-        VOICE["src/voice.py<br/>(gTTS & SpeechRecognition)"]
-        REPORT["src/pdf_report.py<br/>(PDF & Markdown Generator)"]
+        CLIENT["orchestrate_client.py<br/>Cached IAM Token + 401 Retry"]
+        VOICE["voice.py<br/>gTTS & SpeechRecognition"]
+        REPORT["pdf_report.py<br/>PDF & Markdown Generator"]
     end
 
     subgraph IBM["☁️ IBM Cloud"]
         IAM["IAM Identity Service<br/>POST /identity/token"]
-        WX["IBM watsonx Orchestrate Agent<br/>POST /v1/orchestrate/{AGENT_ID}/chat/completions"]
+        WX["watsonx Orchestrate Agent<br/>POST /v1/orchestrate/{AGENT_ID}/chat/completions"]
     end
 
     UI --> CLIENT
     UI --> VOICE
     UI --> REPORT
     CLIENT -- "1. Fetch / Cache Token" --> IAM
-    CLIENT -- "2. Stream / Fetch Completions" --> WX
+    CLIENT -- "2. Chat Completions" --> WX
 
-    style Browser fill:#f4f4f4,stroke:#0f62fe,stroke-width:2px,color:#161616
-    style Backend fill:#edf5ff,stroke:#0043ce,stroke-width:2px,color:#161616
-    style IBM fill:#161616,stroke:#0f62fe,stroke-width:2px,color:#ffffff
+    classDef darkNode fill:#1e293b,stroke:#0f62fe,stroke-width:1.5px,color:#f8fafc;
+    classDef ibmNode fill:#0f172a,stroke:#24a148,stroke-width:1.5px,color:#f8fafc;
+    class UI,COMP,CLIENT,VOICE,REPORT darkNode;
+    class IAM,WX ibmNode;
 ```
 
 ---
@@ -154,8 +155,8 @@ flowchart TD
 ### 1. Clone & Set Up Virtual Environment
 
 ```bash
-git clone [https://github.com/rohan-kantharaj/interview-trainer-agent.git](https://github.com/rohan-kantharaj/interview-trainer-agent.git)
-cd interview-trainer-agent
+git clone [https://github.com/rohan-kantharaj/Cadence-AI.git](https://github.com/rohan-kantharaj/Cadence-AI.git)
+cd Cadence-AI
 
 python -m venv .venv
 
@@ -174,11 +175,7 @@ pip install -r requirements.txt
 
 ### 3. Configure IBM Cloud Credentials
 
-Duplicate `.env.example` to `.env` and populate your IBM Cloud & watsonx Orchestrate keys:
-
-```bash
-cp .env.example .env
-```
+Create a `.env` file in the project root (or configure `.streamlit/secrets.toml`) with your IBM Cloud & watsonx Orchestrate credentials:
 
 ```dotenv
 IBM_CLOUD_API_KEY=your_ibm_cloud_api_key_here
@@ -205,26 +202,27 @@ Navigate to `http://localhost:8501` in your browser.
 <summary><strong>Click to expand repository tree</strong></summary>
 
 ```text
-interview-trainer-agent/
-├── assests/                   # Brand logo & UI screenshots
+Cadence-AI/
+├── assests/                                # Brand logo, screenshots & animated preview
 │   ├── CadenceAIlogo.jpg
 │   ├── CadenceHomepage.jpg
-│   └── homepage.jpg
-├── app.py                     # Streamlit entry point & multi-screen router
+│   └── homepage.gif
 ├── src/
-│   ├── config.py              # Environment / st.secrets loader, presets & constants
-│   ├── orchestrate_client.py  # IBM Cloud IAM token cache & watsonx Orchestrate API
-│   ├── i18n.py                # 10-language UI dictionary & RTL metadata
-│   ├── voice.py               # Markdown-safe gTTS & SpeechRecognition STT
-│   ├── pdf_report.py          # Carbon-styled PDF & Markdown report generator
-│   ├── ui_styles.py           # IBM Carbon Design System CSS tokens
-│   └── components.py          # Bidirectional st.components.v2 browser widgets
+│   ├── config.py                           # Environment / st.secrets loader, presets & constants
+│   ├── orchestrate_client.py               # IBM Cloud IAM token cache & watsonx Orchestrate API
+│   ├── i18n.py                             # 10-language UI dictionary & RTL metadata
+│   ├── voice.py                            # Markdown-safe gTTS & SpeechRecognition STT
+│   ├── pdf_report.py                       # Carbon-styled PDF & Markdown report generator
+│   ├── ui_styles.py                        # IBM Carbon Design System CSS tokens
+│   └── components.py                       # Bidirectional st.components.v2 browser widgets
 ├── tests/
-│   └── test_core.py           # Unit test suite
-├── .bob/rules/standards.md    # IBM Bob workspace coding standards
-├── AGENTS.md                  # IBM Bob project instructions
-├── .streamlit/config.toml     # Streamlit server & Carbon theme config
-├── .env.example               # Environment variable template
+│   └── test_core.py                        # Unit test suite
+├── .streamlit/config.toml                  # Streamlit server & Carbon theme config
+├── app.py                                  # Streamlit entry point & multi-screen router
+├── style.css                               # Global stylesheet overrides
+├── AGENTS.md                               # IBM Bob project instructions
+├── CadenceAI_Problem_Statement.pdf         # Project problem statement & specification
+├── LICENSE                                 # Apache-2.0 License
 ├── requirements.txt
 └── README.md
 ```

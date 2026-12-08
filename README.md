@@ -1,51 +1,163 @@
-# Interview Trainer Agent — IBM watsonx Orchestrate
+<div align="center">
 
-An AI-powered interview preparation and live mock interview platform built with Python, Streamlit, and an [IBM watsonx Orchestrate](https://www.ibm.com/products/watsonx-orchestrate) deployed agent, styled after the **IBM Carbon Design System**.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0f62fe&height=180&section=header&text=Interview%20Trainer%20Agent&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=AI-Powered%20Mock%20Interviews%20%26%20Prep%20Roadmaps%20on%20IBM%20watsonx%20Orchestrate&descAlignY=58&descSize=16" width="100%" />
+
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-0f62fe?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
+  <a href="https://www.ibm.com/products/watsonx-orchestrate"><img src="https://img.shields.io/badge/IBM-watsonx%20Orchestrate-161616?style=for-the-badge&logo=ibm&logoColor=white" alt="IBM watsonx Orchestrate" /></a>
+  <a href="https://carbondesignsystem.com/"><img src="https://img.shields.io/badge/UI-IBM%20Carbon%20Design-24a148?style=for-the-badge" alt="IBM Carbon Design System" /></a>
+</p>
+
+<p align="center">
+  <strong>Practice smarter, speak confidently, and track your readiness.</strong><br />
+  An enterprise-styled AI interview coach featuring real-time voice dictation, client-side gaze proctoring, multilingual accessibility, and dual-format evaluation scorecards.
+</p>
+
+<p align="center">
+  <a href="#-key-features">Features</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-project-structure">Project Structure</a> •
+  <a href="#-testing">Testing</a>
+</p>
+
+</div>
 
 ---
 
-## Features
+> [!TIP]
+> **Privacy-First Proctoring:** Optional webcam gaze monitoring runs client-side in browser memory using MediaPipe FaceMesh—video frames remain local to your browser.
 
-| Feature | Description |
-|---|---|
-| **Personalised Prep Roadmaps** | Generates a 14-day study plan, core technical concepts, 10 model answers, and STAR behavioural guides tailored to your profile and optional job description. |
-| **Interactive Follow-Up Coach** | Multi-turn coaching chat directly beneath your Prep Plan to drill deeper into specific topics or request extra scenarios. |
-| **Quick-Start Sample Personas** | One-click sample profiles for Backend/Cloud, ML/AI, and Product roles. |
-| **Live Mock Interview** | Configurable Technical, Behavioral, or Mixed interviews (3–7 questions, Standard to Staff-level bar) with per-question feedback. |
-| **3-Way Answer Input** | Answer via live Web Speech API dictation, cross-browser `st.audio_input` transcription (`SpeechRecognition`), or structured text input. |
-| **Spoken AI Questions (TTS)** | Markdown-cleaned question playback via `gTTS` with mute and replay controls. |
-| **Client-Side Gaze Proctoring** | Optional webcam monitoring using MediaPipe FaceMesh inside `st.components.v2`; all video frames remain locally in browser memory. |
-| **Scorecard & Dual Export** | Structured evaluation report with KPI summary, timestamped proctoring log, full Q&A transcript, and **PDF + Markdown (`.md`)** downloads. |
-| **Display & Accessibility** | Real-time Dark Mode, High Contrast mode, 4 font sizes, and 10 UI/agent languages including RTL support for Arabic and Urdu. |
+## ✨ Key Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🗺️ Personalised Prep & Coaching</h3>
+      <ul>
+        <li><strong>14-Day Study Roadmaps:</strong> Tailored technical concepts, 10 model answers, and STAR behavioural guides generated from your profile & target JD.</li>
+        <li><strong>Interactive Follow-Up Coach:</strong> Multi-turn coaching chat beneath your roadmap to drill deeper into weak areas or generate extra scenarios.</li>
+        <li><strong>1-Click Sample Personas:</strong> Instant test profiles for <em>Backend/Cloud</em>, <em>ML/AI</em>, and <em>Product</em> roles.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎙️ Live Multimodal Mock Interviews</h3>
+      <ul>
+        <li><strong>Configurable Difficulty:</strong> Choose Technical, Behavioural, or Mixed tracks (3–7 questions) calibrated from Standard to Staff-level bars.</li>
+        <li><strong>3-Way Answer Input:</strong> Respond via live Web Speech API dictation, cross-browser <code>st.audio_input</code> transcription, or structured text.</li>
+        <li><strong>Spoken AI Questions (TTS):</strong> Markdown-cleaned question playback via <code>gTTS</code> with mute and replay controls.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📊 Scorecards & Proctoring</h3>
+      <ul>
+        <li><strong>Client-Side Gaze Tracking:</strong> Real-time attention monitoring via MediaPipe FaceMesh inside <code>st.components.v2</code>.</li>
+        <li><strong>Dual-Format Export:</strong> Download Carbon-styled evaluation reports with KPI summaries, proctoring logs, and full Q&A transcripts in <strong>PDF & Markdown (<code>.md</code>)</strong>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>♿ Enterprise UI & Accessibility</h3>
+      <ul>
+        <li><strong>IBM Carbon Design System:</strong> Crisp, high-legibility layout with real-time <strong>Dark Mode</strong>, <strong>High Contrast</strong> mode, and 4 font scales.</li>
+        <li><strong>10 Languages + RTL:</strong> Full UI and agent localization including right-to-left (RTL) layout support for Arabic and Urdu.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Architecture
+## 🏗️ System Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│                Streamlit Frontend (IBM Carbon UI)               │
-│   Home · Setup · Camera Gate · Live Interview · Prep · Report   │
-│   Bidirectional st.components.v2 (Speech, FaceMesh, DOM A11y)   │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                   src/orchestrate_client.py                     │
-│  1. POST https://iam.cloud.ibm.com/identity/token (cached IAM)  │
-│  2. POST {WATSONX_ORCHESTRATE_URL}/v1/orchestrate/{AGENT_ID}/   │
-│     chat/completions (auto-refresh retry on 401)                │
-└───────────────────────────────┬─────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                  IBM watsonx Orchestrate Agent                  │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph Browser["🌐 Client Browser (Streamlit + IBM Carbon UI)"]
+        UI["Multi-Screen Router<br/>(Home · Setup · Camera Gate · Live Interview · Prep · Report)"]
+        COMP["Bidirectional st.components.v2<br/>(Web Speech STT · MediaPipe FaceMesh · DOM A11y)"]
+        UI <--> COMP
+    end
+
+    subgraph Backend["⚙️ Python Application Layer"]
+        CLIENT["src/orchestrate_client.py<br/>(Cached IAM Token + Auto-Refresh 401 Retry)"]
+        VOICE["src/voice.py<br/>(gTTS & SpeechRecognition)"]
+        REPORT["src/pdf_report.py<br/>(PDF & Markdown Generator)"]
+    end
+
+    subgraph IBM["☁️ IBM Cloud"]
+        IAM["IAM Identity Service<br/>POST /identity/token"]
+        WX["IBM watsonx Orchestrate Agent<br/>POST /v1/orchestrate/{AGENT_ID}/chat/completions"]
+    end
+
+    UI --> CLIENT
+    UI --> VOICE
+    UI --> REPORT
+    CLIENT -- "1. Fetch / Cache Token" --> IAM
+    CLIENT -- "2. Stream / Fetch Completions" --> WX
+
+    style Browser fill:#f4f4f4,stroke:#0f62fe,stroke-width:2px,color:#161616
+    style Backend fill:#edf5ff,stroke:#0043ce,stroke-width:2px,color:#161616
+    style IBM fill:#161616,stroke:#0f62fe,stroke-width:2px,color:#ffffff
 ```
 
 ---
 
-## Project Structure
+## 🚀 Quick Start
+
+### 1. Clone & Set Up Virtual Environment
+
+```bash
+git clone [https://github.com/](https://github.com/)<your-username>/interview-trainer-agent.git
+cd interview-trainer-agent
+
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure IBM Cloud Credentials
+
+Duplicate `.env.example` to `.env` and populate your IBM Cloud & watsonx Orchestrate keys:
+
+```bash
+cp .env.example .env
+```
+
+```dotenv
+IBM_CLOUD_API_KEY=your_ibm_cloud_api_key_here
+WATSONX_ORCHESTRATE_URL=https://<region>.ml.cloud.ibm.com
+AGENT_ID=your_agent_id_here
+```
+
+> [!NOTE]
+> Once the app launches, click **Verify watsonx Connection** on the Home screen to test your IAM token handshake before starting an interview.
+
+### 4. Launch the App
+
+```bash
+streamlit run app.py
+```
+
+Navigate to `http://localhost:8501` in your browser.
+
+---
+
+## 📂 Project Structure
+
+<details>
+<summary><strong>Click to expand repository tree</strong></summary>
 
 ```text
 interview-trainer-agent/
@@ -59,7 +171,7 @@ interview-trainer-agent/
 │   ├── ui_styles.py           # IBM Carbon Design System CSS tokens
 │   └── components.py          # Bidirectional st.components.v2 browser widgets
 ├── tests/
-│   └── test_core.py           # Unit tests
+│   └── test_core.py           # Unit test suite
 ├── .bob/rules/standards.md    # IBM Bob workspace coding standards
 ├── AGENTS.md                  # IBM Bob project instructions
 ├── .streamlit/config.toml     # Streamlit server & Carbon theme config
@@ -68,48 +180,20 @@ interview-trainer-agent/
 └── README.md
 ```
 
----
-
-## Local Setup
-
-### 1. Create and activate a virtual environment
-
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure environment variables
-
-Copy `.env.example` to `.env` and fill in your IBM Cloud & watsonx Orchestrate credentials:
-
-```dotenv
-IBM_CLOUD_API_KEY=your_ibm_cloud_api_key_here
-WATSONX_ORCHESTRATE_URL=https://<region>.ml.cloud.ibm.com
-AGENT_ID=your_agent_id_here
-```
-
-### 4. Run the application
-
-```bash
-streamlit run app.py
-```
-
-Open `http://localhost:8501` in your browser. Use **Verify watsonx Connection** on the Home screen to validate your IBM Cloud IAM handshake.
+</details>
 
 ---
 
-## Running Tests
+## 🧪 Testing
+
+Run the unit test suite with verbose output:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+---
+
+<div align="center">
+  <sub>Built using Python, Streamlit, and IBM watsonx Orchestrate • Styled with IBM Carbon Design System</sub>
+</div>

@@ -133,7 +133,7 @@
 ### 2. Live Mock Interview & Client-Side Gaze / Tab Proctoring
 <p align="center">
   <a href="https://cadence-ai.streamlit.app/">
-    <img src="assests/gazealert-and-tabswitchingalert.gif?v=2" alt="Cadence AI Live Mock Interview with Gaze Alerts and Tab Switching Proctoring" width="100%" />
+    <img src="assests/gzalrttabswtichalrt.gif" alt="Cadence AI Live Mock Interview with Gaze Alerts and Tab Switching Proctoring" width="100%" />
   </a>
   <br />
   <sub>Spoken AI interviewer prompts, 3-way answer input, real-time MediaPipe FaceMesh gaze alerts, and fullscreen tab-focus monitoring.</sub>
@@ -287,7 +287,7 @@ Cadence-AI/
 ├── assests/                                                # Brand logos & animated UI walkthroughs
 │   ├── CadenceAIlogo.jpg
 │   ├── homepage.gif
-│   ├── gazealert-and-tabswitchingalert.gif
+│   ├── gzalrttabswtichalrt.gif
 │   ├── output.gif
 │   ├── ibm granite-transparent.png
 │   ├── watsonxorchestratre-justlogo-no-wordings-transparent.png
